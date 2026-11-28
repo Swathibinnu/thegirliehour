@@ -31,7 +31,7 @@ A Next.js App Router + TypeScript + Tailwind + Supabase starter for a women's li
    Replace the example values with your project's actual values. A legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` also works. Never expose the service-role/secret key in a `NEXT_PUBLIC_` variable or share it publicly.
 6. Run `supabase/migrations/0001_initial_schema.sql`, `supabase/migrations/0002_event_registrations.sql`, and `supabase/migrations/0003_private_wellness_trackers.sql` in the Supabase SQL editor or with Supabase CLI.
 7. Add the Razorpay **Test Mode** key ID and key secret from the Razorpay dashboard to `.env.local` as `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`. Keep the secret server-only; never use a `NEXT_PUBLIC_` prefix.
-8. Leave `TRAY_PAINTING_EVENT_DATE` blank while the event date is unannounced. Once confirmed, set it to `YYYY-MM-DD` (for example `2026-12-20`). Restart the dev server after changing environment variables; redeploy after changing it in production.
+8. Leave `TRAY_PAINTING_EVENT_DATE` blank while the workshop is not ready to be announced. Its public event card and detail page stay hidden until this is set to the confirmed `YYYY-MM-DD` (for example `2026-12-20`). Restart the dev server after changing environment variables; redeploy after changing it in production.
 9. In Razorpay, configure a webhook pointing to `https://<your-domain>/api/payments/razorpay/webhook`, subscribe to `payment.captured`, and put its webhook secret in `RAZORPAY_WEBHOOK_SECRET`.
 10. Start the app with `npm run dev`. Test checkout using Razorpay test credentials before switching to live keys.
 
@@ -45,7 +45,7 @@ The migration creates profiles, events, bookings, payments, experts, wellness se
 For production, create the first admin role using a trusted SQL editor / server-side administrative process. Never let users set their own role. The signup trigger always creates a `member` profile.
 
 ## Booking/payment notes
-- Tray Painting registration stays in interest mode until `TRAY_PAINTING_EVENT_DATE` is set. Once announced, the registration form creates a Razorpay order for ₹399 on the server and opens Razorpay Checkout.
+- Tray Painting is hidden from the public events listing and its detail page returns not found until `TRAY_PAINTING_EVENT_DATE` is set. Once announced, the registration form creates a Razorpay order for ₹399 on the server and opens Razorpay Checkout.
 - Payment amount is fixed and validated server-side; the server verifies the Razorpay signature and confirms the captured payment with Razorpay before marking a guest registration as paid.
 - Guest registration records are private to server-side service-role access. Keep `SUPABASE_SERVICE_ROLE_KEY` and `RAZORPAY_KEY_SECRET` secret.
 - Configure and verify Razorpay test credentials first. Before public launch, add rate limiting, capacity controls, and an event cancellation/refund process.
