@@ -244,7 +244,7 @@ export function ProfileWellnessTracker({ userId }: { userId: string }) {
   }
 
   return (
-    <div className="mt-10 space-y-8">
+    <div className="wellness-tracker mt-10 min-w-0 space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="text-sm text-[#806b70]">Your profile and personal wellness notes</p>
         <button type="button" className="button-secondary" disabled={isSigningOut} onClick={() => void signOut()}>
@@ -265,8 +265,8 @@ export function ProfileWellnessTracker({ userId }: { userId: string }) {
         <p className="text-sm text-[#806b70]">Loading your private logs…</p>
       ) : (
         <>
-          <section className="grid gap-6 lg:grid-cols-2">
-            <article className="card p-6 md:p-8">
+          <section className="grid min-w-0 gap-6 lg:grid-cols-2">
+            <article className="card min-w-0 p-6 md:p-8">
               <p className="section-kicker">Menstrual &amp; period health</p>
               <h2 className="mt-3 text-2xl font-medium text-[#754b56]">Period tracker</h2>
               <p className="mt-2 text-sm leading-6 text-[#806b70]">
@@ -324,7 +324,7 @@ export function ProfileWellnessTracker({ userId }: { userId: string }) {
               </div>
             </article>
 
-            <article className="card p-6 md:p-8">
+            <article className="card min-w-0 p-6 md:p-8">
               <p className="section-kicker">Daily diet &amp; wellbeing</p>
               <h2 className="mt-3 text-2xl font-medium text-[#754b56]">A gentle daily log</h2>
               <p className="mt-2 text-sm leading-6 text-[#806b70]">
