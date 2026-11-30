@@ -69,11 +69,7 @@ export function HelpAssistant() {
       return;
     }
 
-    setStatus(
-      result?.notificationSent
-        ? "Thanks—your enquiry was recorded, and an email alert was sent to the owner."
-        : "Thanks—your enquiry was recorded, but the owner email alert could not be sent. Please also check Table Editor → contact_messages.",
-    );
+    setStatus("Thanks—your enquiry was recorded.");
     setName("");
     setEmail("");
     setMessage("");
