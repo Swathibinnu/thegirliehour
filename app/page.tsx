@@ -6,7 +6,12 @@ const pillars = [
   { number: "03", title: "Unwind", copy: "Thoughtful conversations about women's health, movement and wellbeing.", tone: "bg-[#f2e9df]" },
 ];
 
-const topics = ["PCOS & hormonal health", "Endometriosis awareness", "Menstrual & period health", "Nutrition & fitness", "Expert-led wellness sessions"];
+const topics = [
+  ["PCOS & hormonal health", "pcos-hormonal-health"],
+  ["Endometriosis awareness", "endometriosis-awareness"],
+  ["Menstrual & period health", "menstrual-period-health"],
+  ["Nutrition & fitness", "nutrition-fitness"],
+];
 
 export default function HomePage() {
   return (
@@ -67,11 +72,12 @@ export default function HomePage() {
             <Link href="/wellness" className="button-secondary mt-7">Explore the wellness hub</Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {topics.map((topic, i) => (
-              <div key={topic} className={`rounded-2xl p-5 ${i % 2 === 0 ? "bg-[#f7dce5]" : "bg-[#f8e7a5]"}`}>
+            {topics.map(([topic, slug], i) => (
+              <Link href={`/wellness/${slug}`} key={slug} className={`rounded-2xl p-5 ${i % 2 === 0 ? "bg-[#f7dce5]" : "bg-[#f8e7a5]"}`}>
                 <span className="text-xs text-[#a16d7d]">0{i + 1}</span>
                 <p className="mt-4 text-lg font-medium text-[#754b56]">{topic}</p>
-              </div>
+                <span className="mt-3 inline-block text-xs font-semibold text-[#754b56]">Member guide →</span>
+              </Link>
             ))}
           </div>
         </div>

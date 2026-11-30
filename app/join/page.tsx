@@ -18,6 +18,11 @@ export default function JoinPage() {
   const [isMember, setIsMember] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
 
+  function getDestination() {
+    const next = new URLSearchParams(window.location.search).get("next");
+    return next?.startsWith("/") && !next.startsWith("//") ? next : "/profile";
+  }
+
   useEffect(() => {
     let isMounted = true;
 
@@ -69,7 +74,7 @@ export default function JoinPage() {
         }
 
         if (data.session) {
-          router.push("/profile");
+          router.push(getDestination());
           router.refresh();
           return;
         }
@@ -80,7 +85,7 @@ export default function JoinPage() {
           password,
         });
         if (error) throw error;
-        router.push("/profile");
+        router.push(getDestination());
         router.refresh();
         return;
       }
@@ -127,9 +132,9 @@ export default function JoinPage() {
               <button
                 type="button"
                 className="button-primary w-full"
-                onClick={() => router.push("/profile")}
+                onClick={() => router.push(getDestination())}
               >
-                View my profile
+                Continue
               </button>
               <button
                 type="button"
