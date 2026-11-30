@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { createClient } from "@/lib/supabase/client";
 
 const answers = {
   join: {
@@ -42,21 +41,39 @@ export function HelpAssistant() {
     setStatus("");
     setIsSubmitting(true);
 
-    const supabase = createClient();
-    const { error } = await supabase.from("contact_messages").insert({
-      name: name.trim(),
-      email: email.trim(),
-      message: `${selectedTopic ? `[${answers[selectedTopic].title}] ` : ""}${message.trim()}`,
-      status: "new",
-    });
-
-    if (error) {
-      setStatus(`We couldn't send your message: ${error.message}`);
+    let response: Response;
+    try {
+      response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: `${selectedTopic ? `[${answers[selectedTopic].title}] ` : ""}${message.trim()}`,
+        }),
+      });
+    } catch {
+      setStatus("We couldn't send your message due to a connection problem. Please try again.");
       setIsSubmitting(false);
       return;
     }
 
-    setStatus("Thanks—your enquiry has been recorded. Support submissions are stored securely in the site's Supabase database for the team to review.");
+    const result = await response.json().catch(() => null) as {
+      error?: string;
+      saved?: boolean;
+      notificationSent?: boolean;
+    } | null;
+    if (!response.ok && !result?.saved) {
+      setStatus(result?.error ?? "We couldn't send your message. Please try again.");
+      setIsSubmitting(false);
+      return;
+    }
+
+    setStatus(
+      result?.notificationSent
+        ? "Thanks—your enquiry was recorded, and an email alert was sent to the owner."
+        : "Thanks—your enquiry was recorded, but the owner email alert could not be sent. Please also check Table Editor → contact_messages.",
+    );
     setName("");
     setEmail("");
     setMessage("");

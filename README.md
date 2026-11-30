@@ -35,6 +35,10 @@ A Next.js App Router + TypeScript + Tailwind + Supabase starter for a women's li
 9. In Razorpay, configure a webhook pointing to `https://<your-domain>/api/payments/razorpay/webhook`, subscribe to `payment.captured`, and put its webhook secret in `RAZORPAY_WEBHOOK_SECRET`.
 10. Start the app with `npm run dev`. Test checkout using Razorpay test credentials before switching to live keys.
 
+### Enquiry email alerts
+
+The Help assistant saves enquiries to `public.contact_messages` and sends an owner notification through Resend when configured. Create a Resend API key, verify a sending domain, then set `RESEND_API_KEY`, `RESEND_FROM_EMAIL` (for example `The Girlie Hour <help@your-verified-domain>`), and `ENQUIRY_NOTIFICATION_EMAIL` (the owner inbox) in `.env.local` and Vercel. Keep the API key server-only. Add the values in Vercel's Production environment and redeploy; restart the dev server after local changes. If email delivery is unavailable, the enquiry remains saved and the submitter is told to check the database record.
+
 The Supabase URL and publishable key are required by the app's middleware on every request. If you see “Your project's URL and Key are required to create a Supabase client,” check that `.env.local` exists in the project root, both values are filled in correctly, and the dev server has been restarted.
 
 Members can create an account or sign in from **Join the community**. Their optional period and daily food logs are stored in tables protected by row-level security so accounts cannot access one another's records. Supabase project owners with direct database access can still access stored records; do not log information you are uncomfortable storing.
