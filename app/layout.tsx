@@ -3,6 +3,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WellnessSignInBanner } from "@/components/wellness-signin-banner";
+import { HelpAssistant } from "@/components/help-assistant";
 
 export const metadata: Metadata = {
   title: "The Girlie Hour | Create • Connect • Unwind",
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteHeader />
           <WellnessSignInBanner />
           {children}
+          <HelpAssistant />
           <SiteFooter />
         </div>
       </body>
