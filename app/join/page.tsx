@@ -2,7 +2,7 @@
 
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 export default function JoinPage() {
   const router = useRouter();
@@ -13,6 +13,35 @@ export default function JoinPage() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  const [memberName, setMemberName] = useState("");
+  const [isMember, setIsMember] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function checkCurrentMember() {
+      const supabase = createClient();
+      const { data, error } = await supabase.auth.getUser();
+
+      if (!isMounted) return;
+      if (!error && data.user) {
+        setIsMember(true);
+        const fullName =
+          typeof data.user.user_metadata?.full_name === "string"
+            ? data.user.user_metadata.full_name.trim()
+            : "";
+        setMemberName(fullName);
+      }
+      setIsCheckingAuth(false);
+    }
+
+    void checkCurrentMember();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,6 +67,7 @@ export default function JoinPage() {
             : error.message;
           throw new Error(eligibilityMessage);
         }
+
         if (data.session) {
           router.push("/profile");
           router.refresh();
@@ -61,9 +91,63 @@ export default function JoinPage() {
     }
   }
 
+  async function handleSignOut() {
+    setIsSigningOut(true);
+    const supabase = createClient();
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      setMessage(error.message);
+      setIsSigningOut(false);
+      return;
+    }
+    setIsMember(false);
+    setMemberName("");
+    setIsSigningOut(false);
+    setMessage("");
+    router.refresh();
+  }
+
   return (
     <main className="container py-16">
       <div className="mx-auto max-w-xl rounded-[28px] border border-[#efdfdf] bg-white/75 p-8 md:p-10">
+        {isCheckingAuth ? (
+          <p className="py-12 text-center text-sm text-[#806b70]" role="status">
+            Checking your membership…
+          </p>
+        ) : isMember ? (
+          <>
+            <p className="section-kicker">Community member</p>
+            <h1 className="mt-3 text-4xl font-medium tracking-[-.06em] text-[#754b56]">
+              You&apos;re already part of it
+            </h1>
+            <p className="mt-4 text-sm leading-7 text-[#806b70]">
+              {memberName ? `Welcome back, ${memberName}.` : "Welcome back."} You&apos;re already a member of The Girlie Hour.
+            </p>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                className="button-primary w-full"
+                onClick={() => router.push("/profile")}
+              >
+                View my profile
+              </button>
+              <button
+                type="button"
+                className="button-secondary w-full"
+                disabled={isSigningOut}
+                onClick={() => void handleSignOut()}
+              >
+                {isSigningOut ? "Signing out…" : "Sign out"}
+              </button>
+            </div>
+            {message && (
+              <p role="status" className="mt-4 rounded-xl bg-[#f8e7a5] p-3 text-sm text-[#754b56]">
+                {message}
+              </p>
+            )}
+          </>
+        ) : (
+          <>
         <p className="section-kicker">You belong here</p>
         <h1 className="mt-3 text-4xl font-medium tracking-[-.06em] text-[#754b56]">
           {mode === "signup" ? "Join The Girlie Hour" : "Welcome back"}
@@ -164,6 +248,8 @@ export default function JoinPage() {
         <p className="mt-5 text-[11px] leading-5 text-[#967e83]">
           Tracking is optional. Only save details you are comfortable storing in your account.
         </p>
+          </>
+        )}
       </div>
     </main>
   );
