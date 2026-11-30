@@ -1,7 +1,6 @@
 "use client";
 
 import { createClient } from "@/lib/supabase/client";
-import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 
 type PeriodLog = {
@@ -76,7 +75,6 @@ function Field({
 }
 
 export function ProfileWellnessTracker({ userId }: { userId: string }) {
-  const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
   const [periodLogs, setPeriodLogs] = useState<PeriodLog[]>([]);
   const [dailyLogs, setDailyLogs] = useState<DailyLog[]>([]);
@@ -95,20 +93,6 @@ export function ProfileWellnessTracker({ userId }: { userId: string }) {
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
-  const [isSigningOut, setIsSigningOut] = useState(false);
-
-  async function signOut() {
-    setIsSigningOut(true);
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      setErrorMessage(error.message);
-      setIsSigningOut(false);
-      return;
-    }
-    router.push("/join");
-    router.refresh();
-  }
-
   useEffect(() => {
     let active = true;
     async function loadLogs() {
@@ -247,9 +231,6 @@ export function ProfileWellnessTracker({ userId }: { userId: string }) {
     <div className="wellness-tracker mt-10 min-w-0 space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="text-sm text-[#806b70]">Your profile and personal wellness notes</p>
-        <button type="button" className="button-secondary" disabled={isSigningOut} onClick={() => void signOut()}>
-          {isSigningOut ? "Signing out…" : "Sign out"}
-        </button>
       </div>
       <p className="rounded-2xl border border-[#eadbd7] bg-white/70 p-5 text-xs leading-6 text-[#806b70]">
         Tracking is optional. Your account is permitted to access its own logs through the app&apos;s privacy rules. Supabase project owners with database access may still access stored records, so only save details you are comfortable storing.
