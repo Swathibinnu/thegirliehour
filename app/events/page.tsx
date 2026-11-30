@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
 import {
   formatEventDate,
   getTrayPaintingEventDate,
@@ -6,8 +7,16 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export default function EventsPage() {
+export default async function EventsPage() {
   const eventDate = getTrayPaintingEventDate();
+  const supabase = await createClient();
+  const { data: publishedEvents } = await supabase
+    .from("events")
+    .select("id, title, description, category, venue, event_date, price, currency")
+    .eq("status", "published")
+    .gte("event_date", new Date().toISOString())
+    .order("event_date", { ascending: true })
+    .limit(12);
 
   return (
     <main className="container py-16">
@@ -15,6 +24,22 @@ export default function EventsPage() {
       <h1 className="mt-3 text-5xl font-medium tracking-[-.06em] text-[#754b56]">Events & workshops</h1>
       <p className="mt-4 max-w-xl text-sm leading-7 text-[#806b70]">Creative afternoons, coffee meetups and experiences that make it easier to meet your people.</p>
       <div className="mt-10 grid gap-5 md:grid-cols-2">
+        {(publishedEvents ?? []).map((event) => (
+          <article key={event.id} className="card overflow-hidden">
+            <div className="bg-[#f7dce5] p-8">
+              <p className="section-kicker">{event.category}{event.venue ? ` · ${event.venue}` : ""}</p>
+              <h2 className="mt-4 text-3xl font-medium text-[#754b56]">{event.title}</h2>
+              {event.description && <p className="mt-2 text-sm text-[#765e65]">{event.description}</p>}
+              <p className="mt-6 text-sm font-semibold text-[#754b56]">
+                {new Intl.DateTimeFormat("en", { dateStyle: "long", timeStyle: "short" }).format(new Date(event.event_date))}
+              </p>
+            </div>
+            <div className="p-6">
+              <p className="text-sm">{Number(event.price) === 0 ? "Free" : `${event.currency} ${event.price}`}</p>
+              <Link href="/join" className="button-primary mt-5">Join to RSVP</Link>
+            </div>
+          </article>
+        ))}
         {eventDate ? (
           <article className="card overflow-hidden">
             <div className="bg-[#f7dce5] p-8">

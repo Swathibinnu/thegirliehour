@@ -29,7 +29,7 @@ A Next.js App Router + TypeScript + Tailwind + Supabase starter for a women's li
    SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVER_ONLY_SERVICE_ROLE_KEY
    ```
    Replace the example values with your project's actual values. A legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` also works. Never expose the service-role/secret key in a `NEXT_PUBLIC_` variable or share it publicly.
-6. Run `supabase/migrations/0001_initial_schema.sql`, `supabase/migrations/0002_event_registrations.sql`, and `supabase/migrations/0003_private_wellness_trackers.sql` in the Supabase SQL editor or with Supabase CLI.
+6. Run `supabase/migrations/0001_initial_schema.sql`, `supabase/migrations/0002_event_registrations.sql`, `supabase/migrations/0003_private_wellness_trackers.sql`, and `supabase/migrations/0004_member_feed.sql` in the Supabase SQL editor or with Supabase CLI.
 7. Add the Razorpay **Test Mode** key ID and key secret from the Razorpay dashboard to `.env.local` as `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`. Keep the secret server-only; never use a `NEXT_PUBLIC_` prefix.
 8. Leave `TRAY_PAINTING_EVENT_DATE` blank while the workshop is not ready to be announced. Its public event card and detail page stay hidden until this is set to the confirmed `YYYY-MM-DD` (for example `2026-12-20`). Restart the dev server after changing environment variables; redeploy after changing it in production.
 9. In Razorpay, configure a webhook pointing to `https://<your-domain>/api/payments/razorpay/webhook`, subscribe to `payment.captured`, and put its webhook secret in `RAZORPAY_WEBHOOK_SECRET`.
