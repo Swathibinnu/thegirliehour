@@ -25,10 +25,6 @@ const UPI_LINK = `upi://pay?${new URLSearchParams({
   tn: "PG Trinket Tray Workshop",
 })}`;
 
-const workshopDates = [
-  { value: "2026-12-06", label: "Sunday, 6 December" },
-];
-
 export default async function PgWorkshopRegistrationPage() {
   const paymentQr = await QRCode.toDataURL(UPI_LINK, {
     errorCorrectionLevel: "M",
@@ -49,19 +45,12 @@ export default async function PgWorkshopRegistrationPage() {
           Trinket tray workshop
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-[#806b70]">
-          Join me for my first little workshop at my PG. Pick the day that works for you, pay using the UPI QR, then share your details and payment screenshot so I can confirm your spot.
+          Join me for my first little workshop at my PG on Sunday, 6 December. Pay using the UPI QR, then share your details and payment screenshot so I can confirm your spot.
         </p>
 
         <div className="mt-8 grid gap-6 md:grid-cols-[1fr_280px]">
           <section className="rounded-[24px] border border-[#efdfdf] bg-white/80 p-6 md:p-8">
-            <p className="section-kicker">Choose a day</p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {workshopDates.map((date) => (
-                <span key={date.value} className="rounded-full border border-[#eadbd7] bg-[#fffdf9] px-4 py-2 text-sm text-[#754b56]">
-                  {date.label}
-                </span>
-              ))}
-            </div>
+            <p className="section-kicker">Sunday, 6 December · Hyderabad</p>
             <p className="mt-6 text-2xl font-medium text-[#754b56]">₹399 <span className="text-sm font-normal text-[#806b70]">per person</span></p>
             <ol className="mt-5 space-y-3 text-sm leading-6 text-[#806b70]">
               <li><span className="font-semibold text-[#754b56]">1.</span> Pay ₹399 to the UPI ID shown, or scan the QR with your UPI app.</li>
