@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getPgWorkshopPrice } from "@/lib/events/pg-workshop-pricing";
 
 export const runtime = "nodejs";
 
@@ -109,7 +110,7 @@ export async function POST(request: NextRequest) {
     full_name: fullName.trim(),
     whatsapp_number: normalizedPhone,
     workshop_date: workshopDate,
-    amount: 399,
+    amount: getPgWorkshopPrice(),
     currency: "INR",
     payment_screenshot_path: screenshotPath,
     payment_status: "pending",

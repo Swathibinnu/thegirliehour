@@ -1,0 +1,10 @@
+export const PG_WORKSHOP_EARLY_BIRD_PRICE = 349;
+export const PG_WORKSHOP_REGULAR_PRICE = 399;
+export const PG_WORKSHOP_PRICE_CUTOFF = "2026-12-03T00:00:00+05:30";
+export const PG_WORKSHOP_PRICE_CUTOFF_MS = Date.parse(PG_WORKSHOP_PRICE_CUTOFF);
+
+export function getPgWorkshopPrice(now = Date.now()) {
+  return now < PG_WORKSHOP_PRICE_CUTOFF_MS
+    ? PG_WORKSHOP_EARLY_BIRD_PRICE
+    : PG_WORKSHOP_REGULAR_PRICE;
+}

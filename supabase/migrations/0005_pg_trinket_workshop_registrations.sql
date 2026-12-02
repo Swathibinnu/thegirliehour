@@ -3,7 +3,7 @@ create table if not exists public.pg_workshop_registrations (
   full_name text not null check (char_length(full_name) between 2 and 120),
   whatsapp_number text not null check (char_length(whatsapp_number) between 10 and 20),
   workshop_date date not null check (workshop_date = '2026-12-06'),
-  amount integer not null default 399 check (amount = 399),
+  amount integer not null default 399 check (amount in (349, 399)),
   currency text not null default 'INR' check (currency = 'INR'),
   payment_screenshot_path text not null,
   payment_status text not null default 'pending'
